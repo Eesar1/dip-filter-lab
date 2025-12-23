@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DIP Imaging Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <div class="backdrop">
+      <span class="orb orb--one"></span>
+      <span class="orb orb--two"></span>
+      <span class="orb orb--three"></span>
+    </div>
+
+    <div class="app">
+      <header class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">Digital Imaging Playground</p>
+          <h1>MRI Enhancement &amp; DIP Filters</h1>
+          <p class="subtitle">
+            Upload any image and explore spatial, frequency, restoration,
+            segmentation, morphology, and color techniques from your project.
+          </p>
+        </div>
+        <div class="hero__actions">
+          <label class="upload" id="dropZone">
+            <input type="file" id="imageInput" accept="image/*">
+            <span>Drop an image here or click to browse</span>
+          </label>
+          <div class="action-row">
+            <button class="ghost" id="resetBtn" type="button">Reset Preview</button>
+            <button class="solid" id="downloadBtn" type="button">Download Result</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="panel intensity-panel">
+            <h2>Intensity</h2>
+            <div class="strength">
+              <label for="strength">Strength</label>
+              <input id="strength" class="range" type="range" min="1" max="10" value="5">
+              <span id="strengthValue">5</span>
+            </div>
+            <p class="strength-note">Adjust to control filter intensity.</p>
+          </div>
+          <div class="panel">
+            <h2>Spatial Domain</h2>
+            <div class="btn-grid">
+              <button data-filter="hist_eq">Histogram Equalization</button>
+              <button data-filter="median">Median Filter</button>
+              <button data-filter="average">Averaging Filter</button>
+              <button data-filter="sobel">Sobel Edge</button>
+              <button data-filter="prewitt">Prewitt Edge</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Frequency Domain</h2>
+            <div class="btn-grid">
+              <button data-filter="fft_mag">FFT Magnitude</button>
+              <button data-filter="fft_phase">FFT Phase</button>
+              <button data-filter="gaussian_lpf">Gaussian LPF</button>
+              <button data-filter="ideal_hpf">Ideal HPF</button>
+              <button data-filter="butterworth_lpf">Butterworth LPF</button>
+              <button data-filter="butterworth_hpf">Butterworth HPF</button>
+              <button data-filter="band_pass">Band-pass</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Restoration &amp; Segmentation</h2>
+            <div class="btn-grid">
+              <button data-filter="wiener">Wiener Restoration</button>
+              <button data-filter="otsu">Otsu Threshold</button>
+              <button data-filter="kmeans">K-means Segmentation</button>
+              <button data-filter="morphology">Morphology Cleanup</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Color &amp; Final Outputs</h2>
+            <div class="btn-grid">
+              <button data-filter="pseudocolor">Pseudo-color</button>
+              <button data-filter="overlay">Tumor Overlay</button>
+              <button data-filter="pipeline">Full Pipeline</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="preview">
+          <div class="card">
+            <div class="card__header">Original</div>
+            <div class="image-frame">
+              <span class="placeholder" id="originalPlaceholder">No image loaded</span>
+              <img id="originalImage" alt="Original preview">
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header">Processed</div>
+            <div class="image-frame">
+              <span class="placeholder" id="processedPlaceholder">Select a filter</span>
+              <img id="processedImage" alt="Processed preview">
+            </div>
+          </div>
+          <div class="status" id="status">Upload an image to begin.</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
